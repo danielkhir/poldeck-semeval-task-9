@@ -1,3 +1,12 @@
+# cache
 __pycache__
-.vscode
+.ruff_cache
+
+# files
 *.zip
+*.ipynb
+
+# configs, logs, large files
+.vscode
+artifacts/
+wandb/
