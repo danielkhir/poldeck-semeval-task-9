@@ -33,9 +33,13 @@ class PolarizationDataset(Dataset):
         return item
 
 
-def get_polarization_data(file_path: str):
+def get_polarization_data(file_path: str, lang: str = "en"):
     df = pd.read_csv(file_path)
-    texts = df["text"].tolist()
+    if lang == "de":
+        texts = df["text_en"].tolist()
+    else:
+        texts = df["text"].tolist()
+
     labels = df["polarization"].tolist()
     ids = df["id"].tolist()
 
