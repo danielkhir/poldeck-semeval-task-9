@@ -1,6 +1,7 @@
 import csv
 import os
 import random
+import uuid
 import zipfile
 from pathlib import Path
 
@@ -9,6 +10,7 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
 import wandb
+from config import Config
 
 
 def set_deterministic(seed: int = 42):
@@ -24,12 +26,12 @@ def set_deterministic(seed: int = 42):
     torch.use_deterministic_algorithms(True)
 
 
-def init_wandb():
+def init_wandb(config: Config):
     os.environ["WANDB_PROJECT"] = "semeval-9"
     os.environ["WANDB_LOG_MODEL"] = "false"
     wandb.login()
 
-    return wandb.init()
+    return wandb.init(config=config.asdict())
 
 
 def compute_metrics(p):
@@ -71,3 +73,8 @@ def export_submission(run_name: str, artifacts_path: Path, preds: list, ids: lis
         artifacts_path.joinpath(f"submissions/{run_name}.zip"), mode="r"
     ) as archive:
         archive.printdir()
+
+
+def generate_random_run_name():
+    run_name = f"unlogged-{str(uuid.uuid4())[:6]}"
+    return run_name
