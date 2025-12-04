@@ -2,7 +2,6 @@ from datetime import datetime
 from pprint import pprint
 
 import torch
-from sklearn.model_selection import train_test_split
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -13,7 +12,7 @@ from transformers import (
 )
 
 from config import Config
-from dataset import PolarizationDataset, get_polarization_data
+from dataset import PolarizationDataset, get_data_splits, get_polarization_data
 from trainer import PolarizationTrainer
 from utils import (
     compute_metrics,
@@ -22,25 +21,6 @@ from utils import (
     init_wandb,
     set_deterministic,
 )
-
-
-def load_data(config: Config):
-    file_path = config.artifact_dir.joinpath("data/subtask1/train/eng.csv")
-    texts, labels, _ = get_polarization_data(file_path)
-
-    if config.augment_de:
-        file_path = config.artifact_dir.joinpath(
-            "data/subtask1/train/deu_translated_local.csv"
-        )
-        texts_de, labels_de, _ = get_polarization_data(file_path, lang="de")
-
-        texts += texts_de
-        labels += labels_de
-
-    X_train, X_val, y_train, y_val = train_test_split(
-        texts, labels, test_size=config.test_size, random_state=config.seed
-    )
-    return X_train, X_val, y_train, y_val
 
 
 def run_inference(run_name: str, config: Config):
@@ -71,7 +51,7 @@ if __name__ == "__main__":
     # Setup run
     now = datetime.now().isoformat(timespec="minutes")
     if config.log_to_wandb:
-        run = init_wandb()
+        run = init_wandb(config)
         run.notes = config.run_notes
         run_name = f"{now}.{run.name}"
     else:
@@ -105,7 +85,7 @@ if __name__ == "__main__":
     )
 
     # Create datasets
-    X_train, X_val, y_train, y_val = load_data(config)
+    X_train, X_val, y_train, y_val = get_data_splits(config)
 
     train_dataset = PolarizationDataset(
         X_train, y_train, tokenizer, max_length=config.seq_max_len

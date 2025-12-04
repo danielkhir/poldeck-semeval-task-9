@@ -1,4 +1,4 @@
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from enum import Enum
 from pathlib import Path
 
@@ -12,7 +12,7 @@ class BackboneType(Enum):
 
 
 @dataclass
-class Config():
+class Config:
     # Datasplit
     seed: int = 42
     test_size: float = 0.2
@@ -31,14 +31,12 @@ class Config():
     weighted_random_sampling: bool = False
 
     # Logging and output
-    log_to_wandb: bool = False
-    run_notes: str = "test refactor"
-    export_predictions: bool = False
+    log_to_wandb: bool = True
+    run_notes: str = ""
+    export_predictions: bool = True
     artifact_dir: Path = Path(
         "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
     )
 
     def asdict(self):
         return asdict(self)
-
-

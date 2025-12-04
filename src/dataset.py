@@ -1,6 +1,9 @@
 import pandas as pd
 import torch
+from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
+
+from config import Config
 
 
 class PolarizationDataset(Dataset):
@@ -44,3 +47,22 @@ def get_polarization_data(file_path: str, lang: str = "en"):
     ids = df["id"].tolist()
 
     return texts, labels, ids
+
+
+def get_data_splits(config: Config):
+    file_path = config.artifact_dir.joinpath("data/subtask1/train/eng.csv")
+    texts, labels, _ = get_polarization_data(file_path)
+
+    if config.augment_de:
+        file_path = config.artifact_dir.joinpath(
+            "data/subtask1/train/deu_translated_local.csv"
+        )
+        texts_de, labels_de, _ = get_polarization_data(file_path, lang="de")
+
+        texts += texts_de
+        labels += labels_de
+
+    X_train, X_val, y_train, y_val = train_test_split(
+        texts, labels, test_size=config.test_size, random_state=config.seed
+    )
+    return X_train, X_val, y_train, y_val
