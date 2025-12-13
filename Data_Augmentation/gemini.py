@@ -1,7 +1,7 @@
 from google import genai
 from google.genai import types
 import pandas as pd 
-
+## not used just in case we want to dive deeper later
 
 data =pd.read_csv("../artifacts/data/subtask1/train/eng.csv")
 client = genai.Client()
