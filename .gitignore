@@ -16,3 +16,10 @@ wandb/
 env/
 venv/
 .venv/
+
+
+#old DataFiles
+/Data_Augmentation/grokAugmentationWithBatches.py
+/Data_Augmentation/grokAugmentation.py
+/Data_Augmentation/checkpoint.csv
+/Data_Augmentation/output.csv

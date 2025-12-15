@@ -66,7 +66,7 @@ MODEL_CONFIGS = {
         "stop":None
         }
     },    
-    "meta-llama/llama-guard-4-12b": {
+    "meta-llama/llama-guard-4-12b": { #this is a safety filter model it cannot be used to geneate polarized data. i want to test if this would throw an issue for any of the prompts 
         "rpm": 30,
         "description": "Llama Guard 4",
         "api_params": {
@@ -94,7 +94,10 @@ MODEL_CONFIGS = {
 #MUST CONFIGURE
 LANGUAGE = "eng"   #eng, deu for now
 #MODEL_NAME = "moonshotai/kimi-k2-instruct"
-MODEL_NAME = "meta-llama/llama-4-maverick-17b-128e-instruct"
+#MODEL_NAME = "meta-llama/llama-4-maverick-17b-128e-instruct"
+#MODEL_NAME = "openai/gpt-oss-120b"
+#MODEL_NAME = "meta-llama/llama-guard-4-12b"
+MODEL_NAME = "qwen/qwen3-32b"
 
 #Optional
 TOTAL_CALLS = 800
