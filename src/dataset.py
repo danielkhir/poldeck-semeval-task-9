@@ -50,17 +50,23 @@ def get_polarization_data(file_path: str, lang: str = "en"):
 
 
 def get_data_splits(config: Config):
-    file_path = config.artifact_dir.joinpath("data/subtask1/train/eng.csv")
-    texts, labels, _ = get_polarization_data(file_path)
+    texts, labels = [], []
 
-    if config.augment_de:
+    for lang in config.languages:
+        file_path = config.artifact_dir.joinpath(f"data/subtask1/train/{lang}.csv")
+        texts_lang, labels_lang, _ = get_polarization_data(file_path)
+
+        texts += texts_lang
+        labels += labels_lang
+
+    # TODO: cleaner condition
+    if config.augment_de and config.languages == ["eng"]:
         file_path = config.artifact_dir.joinpath(
             "data/subtask1/train/deu_translated_local.csv"
         )
-        texts_de, labels_de, _ = get_polarization_data(file_path, lang="de")
-
-        texts += texts_de
-        labels += labels_de
+        texts_lang, labels_lang, _ = get_polarization_data(file_path, lang="de")
+        texts += texts_lang
+        labels += labels_lang
 
     X_train, X_val, y_train, y_val = train_test_split(
         texts, labels, test_size=config.test_size, random_state=config.seed

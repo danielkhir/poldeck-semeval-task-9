@@ -11,7 +11,7 @@ from transformers import (
     pipeline,
 )
 
-from config import Config
+from config import BackboneType, Config
 from dataset import PolarizationDataset, get_data_splits, get_polarization_data
 from trainer import PolarizationTrainer
 from utils import (
@@ -24,10 +24,6 @@ from utils import (
 
 
 def run_inference(run_name: str, config: Config):
-    texts, _, ids = get_polarization_data(
-        config.artifact_dir.joinpath("data/subtask1/dev/eng.csv")
-    )
-
     # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     device = "cuda"
 
@@ -36,12 +32,16 @@ def run_inference(run_name: str, config: Config):
         model=config.artifact_dir.joinpath(f"models/{run_name}"),
         device=device,
     )
-    preds = pp(texts)
 
-    if config.export_predictions:
-        export_submission(run_name, config.artifact_dir, preds, ids)
+    for lang in config.languages:
+        texts, _, ids = get_polarization_data(
+            config.artifact_dir.joinpath(f"data/subtask1/dev/{lang}.csv")
+        )
 
-    return preds
+        preds = pp(texts)
+
+        if config.export_predictions:
+            export_submission(run_name, config.artifact_dir, preds, ids, lang)
 
 
 if __name__ == "__main__":
@@ -58,6 +58,10 @@ if __name__ == "__main__":
         run_name = f"{now}.{generate_random_run_name()}"
 
     # Sanity check config
+    if config.backbone != BackboneType.XlmRobertaBase.value:
+        assert len(config.languages) == 1, (
+            "Monolingual models only trainable on a single language."
+        )
     pprint(config)
 
     # Define training arguments

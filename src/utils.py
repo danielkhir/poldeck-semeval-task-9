@@ -44,7 +44,9 @@ def compute_metrics(p):
     }
 
 
-def export_submission(run_name: str, artifacts_path: Path, preds: list, ids: list):
+def export_submission(
+    run_name: str, artifacts_path: Path, preds: list, ids: list, lang: str
+):
     # transform labels
     pred_labels = np.array([p["label"] for p in preds])
     pred_labels = np.where(pred_labels == "LABEL_1", 1, 0)
@@ -55,7 +57,7 @@ def export_submission(run_name: str, artifacts_path: Path, preds: list, ids: lis
     directory.mkdir(parents=True, exist_ok=True)
 
     # export csv
-    with open(directory.joinpath("pred_eng.csv"), "w", newline="\n") as f:
+    with open(directory.joinpath(f"pred_{lang}.csv"), "w", newline="\n") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["id", "polarization"])
         for id, label in zip(ids, pred_labels):
