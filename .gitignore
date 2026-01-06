@@ -23,3 +23,8 @@ venv/
 /Data_Augmentation/grokAugmentation.py
 /Data_Augmentation/checkpoint.csv
 /Data_Augmentation/output.csv
+
+#trash bin
+/Data_Augmentation/Generation/bin
+
+/Data_Augmentation/Generation/MergeGeneratedDataToOldData.py
