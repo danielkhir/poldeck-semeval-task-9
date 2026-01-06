@@ -25,6 +25,9 @@ conda env create -f environment.yml
 # Activate environment
 conda activate semeval
 
+# Add polardet module to PYTHONPATH
+export PYTHONPATH="${PYTHONPATH}:$(pwd)/polardet"
+
 # TODO: WandB setup instructions.
 
 # Start a training

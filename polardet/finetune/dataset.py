@@ -3,7 +3,7 @@ import torch
 from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 
-from config import Config
+from finetune.config import Config
 
 
 class PolarizationDataset(Dataset):
@@ -50,12 +50,13 @@ def get_polarization_data(file_path: str, lang: str = "en"):
 
 
 def get_data_splits(config: Config):
+    # Naive split
     texts, labels = [], []
-
     for lang in config.languages:
-        file_path = config.artifact_dir.joinpath(f"data/subtask1/train/{lang}.csv")
+        file_path = config.artifact_dir.joinpath(
+            f"data/subtask1/{config.data_subset_folder}/{lang}.csv"
+        )
         texts_lang, labels_lang, _ = get_polarization_data(file_path)
-
         texts += texts_lang
         labels += labels_lang
 
@@ -71,4 +72,26 @@ def get_data_splits(config: Config):
     X_train, X_val, y_train, y_val = train_test_split(
         texts, labels, test_size=config.test_size, random_state=config.seed
     )
+
+    # # Split by language
+    # X_train, X_val, y_train, y_val = [], [], [], []
+
+    # for lang in config.languages:
+    #     file_path = config.artifact_dir.joinpath(
+    #         f"data/subtask1/{config.data_subset_folder}/{lang}.csv"
+    #     )
+    #     texts_lang, labels_lang, _ = get_polarization_data(file_path)
+
+    #     X_t, X_v, y_t, y_v = train_test_split(
+    #         texts_lang,
+    #         labels_lang,
+    #         test_size=config.test_size,
+    #         random_state=config.seed,
+    #     )
+
+    #     X_train += X_t
+    #     X_val += X_v
+    #     y_train += y_t
+    #     y_val += y_v
+
     return X_train, X_val, y_train, y_val

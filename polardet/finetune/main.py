@@ -1,6 +1,7 @@
 from datetime import datetime
 from pprint import pprint
 
+import numpy as np
 import torch
 from transformers import (
     AutoModelForSequenceClassification,
@@ -11,10 +12,14 @@ from transformers import (
     pipeline,
 )
 
-from config import BackboneType, Config
-from dataset import PolarizationDataset, get_data_splits, get_polarization_data
-from trainer import PolarizationTrainer
-from utils import (
+from finetune.config import BackboneType, Config
+from finetune.dataset import (
+    PolarizationDataset,
+    get_data_splits,
+    get_polarization_data,
+)
+from finetune.trainer import PolarizationTrainer
+from finetune.utils import (
     compute_metrics,
     export_submission,
     generate_random_run_name,
@@ -40,8 +45,12 @@ def run_inference(run_name: str, config: Config):
 
         preds = pp(texts)
 
+        # transform labels
+        pred_labels = np.array([p["label"] for p in preds])
+        pred_labels = np.where(pred_labels == "LABEL_1", 1, 0)
+
         if config.export_predictions:
-            export_submission(run_name, config.artifact_dir, preds, ids, lang)
+            export_submission(run_name, config.artifact_dir, pred_labels, ids, lang)
 
 
 if __name__ == "__main__":
@@ -72,12 +81,12 @@ if __name__ == "__main__":
         per_device_train_batch_size=config.train_batch_size,
         per_device_eval_batch_size=config.eval_batch_size,
         eval_strategy="epoch",
-        save_strategy="no",
+        save_strategy="epoch",
         logging_steps=100,
         disable_tqdm=False,
         report_to="wandb" if config.log_to_wandb else "none",
         run_name=run_name,
-        # load_best_model_at_end=True,
+        load_best_model_at_end=True,
         # fp16=True
         weight_decay=config.weight_decay,
     )

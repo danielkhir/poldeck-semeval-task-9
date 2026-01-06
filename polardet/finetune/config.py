@@ -1,4 +1,5 @@
-from dataclasses import asdict, dataclass
+from copy import deepcopy
+from dataclasses import asdict, dataclass, field
 from enum import Enum
 from pathlib import Path
 
@@ -47,7 +48,7 @@ class Config:
     train_batch_size: int = 32
     eval_batch_size: int = 32
 
-    languages: list[str] = LANGUAGES
+    languages: list[str] = field(default_factory=lambda: deepcopy(LANGUAGES))
 
     # Hyperparams
     seq_max_len: int = 128
@@ -62,11 +63,12 @@ class Config:
 
     # Logging and output
     log_to_wandb: bool = True
-    run_notes: str = ""
+    run_notes: str = "Multilang GeneratedExamples"
     export_predictions: bool = True
     artifact_dir: Path = Path(
         "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
     )
+    data_subset_folder: str = "train_merged_generated"
 
     def asdict(self):
         return asdict(self)
