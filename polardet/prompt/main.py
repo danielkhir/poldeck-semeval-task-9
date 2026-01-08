@@ -12,7 +12,7 @@ import pandas as pd
 import requests
 from tqdm import tqdm
 
-from prompt.config import Config
+from polardet.prompt.config import Config
 
 
 def create_run_dir(config: Config) -> Path:

@@ -1,70 +1,34 @@
 from datetime import datetime
 from pprint import pprint
 
-import numpy as np
-import torch
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
     DataCollatorWithPadding,
     Trainer,
     TrainingArguments,
-    pipeline,
 )
 
-from finetune.config import BackboneType, Config
-from finetune.dataset import (
+import polardet.finetune.utils as utils
+from polardet.finetune.config import BackboneType, Config
+from polardet.finetune.dataset import (
     PolarizationDataset,
     get_data_splits,
-    get_polarization_data,
 )
-from finetune.trainer import PolarizationTrainer
-from finetune.utils import (
-    compute_metrics,
-    export_submission,
-    generate_random_run_name,
-    init_wandb,
-    set_deterministic,
-)
+from polardet.finetune.trainer import PolarizationTrainer
 
-
-def run_inference(run_name: str, config: Config):
-    # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    device = "cuda"
-
-    pp = pipeline(
-        "text-classification",
-        model=config.artifact_dir.joinpath(f"models/{run_name}"),
-        device=device,
-    )
-
-    for lang in config.languages:
-        texts, _, ids = get_polarization_data(
-            config.artifact_dir.joinpath(f"data/subtask1/dev/{lang}.csv")
-        )
-
-        preds = pp(texts)
-
-        # transform labels
-        pred_labels = np.array([p["label"] for p in preds])
-        pred_labels = np.where(pred_labels == "LABEL_1", 1, 0)
-
-        if config.export_predictions:
-            export_submission(run_name, config.artifact_dir, pred_labels, ids, lang)
-
-
-if __name__ == "__main__":
+def main():
     config = Config()
-    set_deterministic(config.seed)
+    utils.set_deterministic(config.seed)
 
     # Setup run
     now = datetime.now().isoformat(timespec="minutes")
     if config.log_to_wandb:
-        run = init_wandb(config)
+        run = utils.init_wandb(config)
         run.notes = config.run_notes
         run_name = f"{now}.{run.name}"
     else:
-        run_name = f"{now}.{generate_random_run_name()}"
+        run_name = f"{now}.{utils.generate_random_run_name()}"
 
     # Sanity check config
     if config.backbone != BackboneType.XlmRobertaBase.value:
@@ -94,7 +58,7 @@ if __name__ == "__main__":
     # Define tokenizer and model
     tokenizer = AutoTokenizer.from_pretrained(config.backbone)
     model = AutoModelForSequenceClassification.from_pretrained(
-        config.backbone, num_labels=2
+        config.backbone, num_labels=config.num_labels, problem_type=config.problem_type
     )
 
     # Create datasets
@@ -108,12 +72,17 @@ if __name__ == "__main__":
     )
 
     # Initialize the Trainer
+    metric_fn = (
+        utils.compute_metrics_multilabel
+        if config.num_labels > 2
+        else utils.compute_metrics_binary
+    )
     trainer_kwargs = {
         "model": model,
         "args": training_args,
         "train_dataset": train_dataset,
         "eval_dataset": val_dataset,
-        "compute_metrics": compute_metrics,
+        "compute_metrics": metric_fn,
         "data_collator": DataCollatorWithPadding(tokenizer),
     }
     if config.weighted_random_sampling:
@@ -130,4 +99,9 @@ if __name__ == "__main__":
         run.finish()
 
     # Run inference
-    run_inference(run_name, config)
+    if config.export_predictions:
+        results = utils.run_inference(config, run_name)
+        utils.export_submission(config, run_name, results)
+
+if __name__ == "__main__":
+    main()

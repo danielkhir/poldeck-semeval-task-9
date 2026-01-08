@@ -39,16 +39,28 @@ LANGUAGES = [
     "zho",
 ]
 
+LABELS = {
+    1: ["polarization"],
+    2: ["political", "racial/ethnic", "religious", "gender/sexual", "other"],
+}
+
 
 @dataclass
 class Config:
+    # Task definition
+    subtask: int = 2
+    languages: list[str] = field(default_factory=lambda: deepcopy(LANGUAGES))
+
+    # Task definition (derived fields)
+    labels: list[str] = field(init=False)
+    num_labels: int = field(init=False)
+    problem_type: str = field(init=False)
+
     # Datasplit
     seed: int = 42
     test_size: float = 0.2
     train_batch_size: int = 32
     eval_batch_size: int = 32
-
-    languages: list[str] = field(default_factory=lambda: deepcopy(LANGUAGES))
 
     # Hyperparams
     seq_max_len: int = 128
@@ -58,8 +70,10 @@ class Config:
 
     # Training flags
     backbone: str = BackboneType.XlmRobertaBase.value
-    augment_de: bool = True
     weighted_random_sampling: bool = False
+
+    # Eval flags
+    eval_multilabel_threshold: float = 0.3
 
     # Logging and output
     log_to_wandb: bool = True
@@ -68,7 +82,16 @@ class Config:
     artifact_dir: Path = Path(
         "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
     )
-    data_subset_folder: str = "train_merged_generated"
+    train_dataset_dir: str = "train"
+    eval_dataset_dir: str = "dev"
+
+    def __post_init__(self):
+        # Derived fields
+        self.labels = deepcopy(LABELS[self.subtask])
+        self.num_labels = 2 if self.subtask == 1 else len(self.labels)
+        self.problem_type = (
+            f"{'multi' if self.num_labels > 2 else 'single'}_label_classification"
+        )
 
     def asdict(self):
         return asdict(self)

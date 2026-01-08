@@ -1,29 +1,27 @@
 """Executes a voting strategy given predictions from multiple sources to produce a finalized prediction."""
 
 from datetime import datetime
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from finetune.utils import export_submission
+from polardet.finetune.config import Config
+from polardet.finetune.utils import export_submission
 
 
 def main():
+    config = Config(subtask=1)
     lang = "eng"
-    artifact_dir = Path(
-        "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
-    )
 
-    source_df = pd.read_csv(artifact_dir.joinpath("data/subtask1/dev/eng.csv"))
+    source_df = pd.read_csv(config.artifact_dir.joinpath("data/subtask1/dev/eng.csv"))
     run_dfs = {
-        "deberta_best": artifact_dir.joinpath(
+        "deberta_best": config.artifact_dir.joinpath(
             "submissions/2025-12-05T15:18.smart-elevator-55/subtask_1/pred_eng.csv"
         ),
-        "xlmroberta_base": artifact_dir.joinpath(
+        "xlmroberta_base": config.artifact_dir.joinpath(
             "submissions/2025-12-28T10:31.smooth-star-59/subtask_1/pred_eng.csv"
         ),
-        "prompted_labels": artifact_dir.joinpath(
+        "prompted_labels": config.artifact_dir.joinpath(
             "data/subtask1/dev_llm_preds/2026-01-05T15:06.8ef006/eng.csv"
         ),
     }
@@ -50,11 +48,9 @@ def main():
     # Export submissions
     now = datetime.now().isoformat(timespec="minutes")
     run_name = f"{now}.MajorityVoting"
+    result = {lang: source_df}
 
-    ids = source_df["id"].tolist()
-    preds = source_df["polarization"].tolist()
-
-    export_submission(run_name, artifact_dir, preds, ids, lang)
+    export_submission(config, run_name, result)
 
 
 if __name__ == "__main__":

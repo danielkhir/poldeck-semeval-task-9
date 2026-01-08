@@ -1,7 +1,4 @@
 import optuna
-from finetune.config import Config
-from finetune.dataset import PolarizationDataset, get_data_splits
-from finetune.utils import compute_metrics, set_deterministic
 from optuna.storages import RDBStorage
 from transformers import (
     AutoModelForSequenceClassification,
@@ -10,6 +7,10 @@ from transformers import (
     Trainer,
     TrainingArguments,
 )
+
+from polardet.finetune.config import Config
+from polardet.finetune.dataset import PolarizationDataset, get_data_splits
+from polardet.finetune.utils import compute_metrics_binary, set_deterministic
 
 
 def optuna_hp_space(trial: optuna.Trial):
@@ -63,7 +64,7 @@ trainer = Trainer(
     args=training_args,
     train_dataset=train_dataset,
     eval_dataset=val_dataset,
-    compute_metrics=compute_metrics,
+    compute_metrics=compute_metrics_binary,
     data_collator=DataCollatorWithPadding(tokenizer),
 )
 

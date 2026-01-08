@@ -43,8 +43,8 @@ conda env create -f environment.yml
 # Activate environment
 conda activate semeval
 
-# Add polardet module to PYTHONPATH
-export PYTHONPATH="${PYTHONPATH}:$(pwd)/polardet"
+# Add repository to PYTHONPATH for correct module imports
+export PYTHONPATH="${PYTHONPATH}:$(pwd)"
 
 # Setup weights and biases for run tracking
 export WANDB_API_KEY=<your_api_key>
