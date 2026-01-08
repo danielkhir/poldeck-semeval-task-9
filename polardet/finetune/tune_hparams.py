@@ -1,7 +1,7 @@
 import optuna
-from config import Config
-from dataset import PolarizationDataset
-from main import get_data_splits
+from finetune.config import Config
+from finetune.dataset import PolarizationDataset, get_data_splits
+from finetune.utils import compute_metrics, set_deterministic
 from optuna.storages import RDBStorage
 from transformers import (
     AutoModelForSequenceClassification,
@@ -11,13 +11,11 @@ from transformers import (
     TrainingArguments,
 )
 
-from finetune.utils import compute_metrics, set_deterministic
-
 
 def optuna_hp_space(trial: optuna.Trial):
     return {
         "num_train_epochs": trial.suggest_int("epoch", 2, 3),
-        "learning_rate": trial.suggest_float("learning_rate", 1e-5, 5e-5, log=True),
+        "learning_rate": trial.suggest_float("learning_rate", 1e-4, 5e-5, log=True),
         "weight_decay": trial.suggest_float("weight_decay", 0.001, 0.1, log=True),
     }
 

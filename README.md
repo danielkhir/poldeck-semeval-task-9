@@ -11,15 +11,33 @@ From the POLAR homepage:
 
 > The task focuses on the identification of multilingual, multicultural and multievent polarization, capturing the complexity of online discourse across diverse contexts. Participants may participate in one or more of the following three sub-tasks: Polarization Detection, Polarization Type Classification and Polarization Manifestation Identification.
 
-## Quickstart
+## Repository Structure
 
 ```sh
-# Create directory for artifacts.
+├── artifacts           # data sources and model outputs
+│   ├── data            # train and dev sets, generated data
+│   ├── models          # finetuned models
+│   └── submissions     # zipfiles for codabench
+├── Data_Augmentation
+│   ├── Generation
+│   └── Translation
+├── docs                # documentation (presentation, paper)
+├── notebooks           # prototyping
+├── polardet            # core package
+│   ├── finetune        # subpackage for finetuning models
+│   └── prompt          # subpackage for calling LLMs
+```
+
+## Quickstart
+
+Setup the repository as follows:
+```sh
+# Create directory for artifacts
 mkdir -p artifacts/data artifacts/models artifacts/submissions
 
-# Create conda environment.
-# Note that the environment's PyTorch is the ROCm variant, not CUDA.
-# Install additional packages if necessary.
+# Create conda environment
+# Note that the environment's PyTorch is the ROCm variant, not CUDA
+# Install additional packages if necessary
 conda env create -f environment.yml
 
 # Activate environment
@@ -28,11 +46,24 @@ conda activate semeval
 # Add polardet module to PYTHONPATH
 export PYTHONPATH="${PYTHONPATH}:$(pwd)/polardet"
 
-# TODO: WandB setup instructions.
-
-# Start a training
-make train
+# Setup weights and biases for run tracking
+export WANDB_API_KEY=<your_api_key>
+wandb login
 ```
+
+Runs are triggered from the Makefile. Examples include:
+```sh
+# Finetune a model
+make finetune
+
+# Generate predictions using LLMs
+make prompt
+
+# Perform voting given multiple sets of predictions
+make vote
+```
+
+Each run type has a corresponding subpackage in the `polardet` package. Use the `config.py` file in each module to configure runs.
 
 ## Useful Links
 
