@@ -42,6 +42,7 @@ LANGUAGES = [
 LABELS = {
     1: ["polarization"],
     2: ["political", "racial/ethnic", "religious", "gender/sexual", "other"],
+    3: ["stereotype", "vilification", "dehumanization","extreme_language", "lack_of_empathy", "invalidation" ]
 }
 
 
@@ -79,9 +80,7 @@ class Config:
     log_to_wandb: bool = True
     run_notes: str = "Multilang GeneratedExamples"
     export_predictions: bool = True
-    artifact_dir: Path = Path(
-        "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
-    )
+    artifact_dir: Path = Path(__file__).resolve().parents[2] / "artifacts"
     train_dataset_dir: str = "train"
     eval_dataset_dir: str = "dev"
     test_dataset_dir: str = "test"

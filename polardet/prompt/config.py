@@ -67,9 +67,7 @@ class Config:
     api_args: dict = field(default_factory=lambda: deepcopy(API_ARGS))
 
     # Logging and output
-    artifact_dir: Path = Path(
-        "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts"
-    )
+    artifact_dir: Path = Path(__file__).resolve().parents[2] / "artifacts"
 
     def asdict(self):
         return asdict(self)
