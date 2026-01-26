@@ -58,17 +58,17 @@ def get_data_splits(config: Config):
     X_train, X_val, y_train, y_val = [], [], [], []
 
     for lang in config.languages:
+        # Get train data
         file_path = config.artifact_dir.joinpath(
             f"data/subtask{config.subtask}/{config.train_dataset_dir}/{lang}.csv"
         )
-        texts_lang, labels_lang, _ = get_polarization_data(file_path, config.labels)
+        X_t, y_t, _ = get_polarization_data(file_path, config.labels)
 
-        X_t, X_v, y_t, y_v = train_test_split(
-            texts_lang,
-            labels_lang,
-            test_size=config.test_size,
-            random_state=config.seed,
+        # Get eval data
+        file_path = config.artifact_dir.joinpath(
+            f"data/subtask{config.subtask}/{config.eval_dataset_dir}/{lang}.csv"
         )
+        X_v, y_v, _ = get_polarization_data(file_path, config.labels)
 
         X_train += X_t
         X_val += X_v

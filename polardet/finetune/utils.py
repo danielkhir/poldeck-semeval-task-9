@@ -44,17 +44,27 @@ def compute_metrics_binary(p):
     preds = np.argmax(p.predictions, axis=1)
     return {
         "accuracy": accuracy_score(p.label_ids, preds),
-        "precision": precision_score(p.label_ids, preds),
-        "recall": recall_score(p.label_ids, preds),
+        "precision": precision_score(p.label_ids, preds, average="macro"),
+        "recall": recall_score(p.label_ids, preds, average="macro"),
         "f1_macro": f1_score(p.label_ids, preds, average="macro"),
     }
 
 
 def compute_metrics_multilabel(p):
     probs = torch.sigmoid(torch.from_numpy(p.predictions))
-    # TODO: define better threshold, default is .5
-    preds = (probs > 0.3).int().numpy()
-    return {"f1_macro": f1_score(p.label_ids, preds, average="macro")}
+    quantiles = np.arange(1, 10) * 0.1
+
+    best_threshold = 0
+    best_score = 0
+    for q in quantiles:
+        preds = (probs > q).int().numpy()
+        score = f1_score(p.label_ids, preds, average="macro")
+
+        if score > best_score:
+            best_score = score
+            best_threshold = q
+
+    return {"f1_macro": best_score, "best_threshold": best_threshold}
 
 
 def run_inference(config: Config, run_name: str) -> dict[str, pd.DataFrame]:
@@ -75,7 +85,7 @@ def run_inference(config: Config, run_name: str) -> dict[str, pd.DataFrame]:
     for lang in config.languages:
         texts, _, ids = get_polarization_data(
             config.artifact_dir.joinpath(
-                f"data/subtask{config.subtask}/{config.eval_dataset_dir}/{lang}.csv"
+                f"data/subtask{config.subtask}/{config.test_dataset_dir}/{lang}.csv"
             ),
             label_names=config.labels,
         )

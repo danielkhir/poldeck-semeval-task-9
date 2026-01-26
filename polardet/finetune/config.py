@@ -15,28 +15,28 @@ class BackboneType(Enum):
 
 # if using monolingual model, comment out all other languages
 LANGUAGES = [
-    "amh",
-    "arb",
-    "ben",
+    # "amh",
+    # "arb",
+    # "ben",
     "deu",
     "eng",
-    "fas",
-    "hau",
-    "hin",
-    "ita",
-    "khm",
-    "mya",
-    "nep",
-    "ori",
-    "pan",
-    "pol",
-    "rus",
-    "spa",
-    "swa",
-    "tel",
-    "tur",
-    "urd",
-    "zho",
+    # "fas",
+    # "hau",
+    # "hin",
+    # "ita",
+    # "khm",
+    # "mya",
+    # "nep",
+    # "ori",
+    # "pan",
+    # "pol",
+    # "rus",
+    # "spa",
+    # "swa",
+    # "tel",
+    # "tur",
+    # "urd",
+    # "zho",
 ]
 
 LABELS = {
@@ -84,6 +84,7 @@ class Config:
     )
     train_dataset_dir: str = "train"
     eval_dataset_dir: str = "dev"
+    test_dataset_dir: str = "test"
 
     def __post_init__(self):
         # Derived fields

@@ -53,6 +53,7 @@ def main():
         load_best_model_at_end=True,
         # fp16=True
         weight_decay=config.weight_decay,
+        warmup_ratio=0.01,
     )
 
     # Define tokenizer and model
