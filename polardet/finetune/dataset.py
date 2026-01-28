@@ -4,6 +4,7 @@ from sklearn.model_selection import train_test_split
 from torch.utils.data import Dataset
 
 from polardet.finetune.config import Config
+from polardet.Translate.main import translate_texts_using_llm
 
 
 class PolarizationDataset(Dataset):
@@ -59,16 +60,54 @@ def get_data_splits(config: Config):
 
     for lang in config.languages:
         # Get train data
-        file_path = config.artifact_dir.joinpath(
+        train_file_path = config.artifact_dir.joinpath(
             f"data/subtask{config.subtask}/{config.train_dataset_dir}/{lang}.csv"
         )
-        X_t, y_t, _ = get_polarization_data(file_path, config.labels)
+        X_t, y_t, _ = get_polarization_data(train_file_path, config.labels)
+        
+        # Apply translation to training data if enabled
+        if config.translate_to_english and config.use_llm_translation and lang != "eng":
+            print(f"Translating {lang} training data to English...")
+            try:
+                train_df = pd.DataFrame({"text": X_t, "id": range(len(X_t))})
+                if hasattr(config, 'model_type'):
+                    model_name = config.model_type
+                else:
+                    model_name = "qwen"
+                
+                translated_df = translate_texts_using_llm(
+                    train_df, lang, model_name=model_name, artifact_dir=train_file_path
+                )
+                X_t = translated_df["text"].tolist()
+                print(f"Successfully translated {len(X_t)} training texts from {lang} to English")
+            except Exception as e:
+                print(f"Translation failed for {lang} training data: {e}")
+                print("Continuing with original text...")
 
         # Get eval data
-        file_path = config.artifact_dir.joinpath(
+        eval_file_path = config.artifact_dir.joinpath(
             f"data/subtask{config.subtask}/{config.eval_dataset_dir}/{lang}.csv"
         )
-        X_v, y_v, _ = get_polarization_data(file_path, config.labels)
+        X_v, y_v, _ = get_polarization_data(eval_file_path, config.labels)
+        
+        # Apply translation to validation data if enabled
+        if config.translate_to_english and config.use_llm_translation and lang != "eng":
+            print(f"Translating {lang} validation data to English...")
+            try:
+                val_df = pd.DataFrame({"text": X_v, "id": range(len(X_v))})
+                if hasattr(config, 'model_type'):
+                    model_name = config.model_type
+                else:
+                    model_name = "qwen"
+                
+                translated_df = translate_texts_using_llm(
+                    val_df, lang, model_name=model_name, artifact_dir=eval_file_path
+                )
+                X_v = translated_df["text"].tolist()
+                print(f"Successfully translated {len(X_v)} validation texts from {lang} to English")
+            except Exception as e:
+                print(f"Translation failed for {lang} validation data: {e}")
+                print("Continuing with original text...")
 
         X_train += X_t
         X_val += X_v
