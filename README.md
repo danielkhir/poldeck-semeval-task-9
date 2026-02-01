@@ -2,8 +2,8 @@
 
 ## Members
 
-- Ben Grandy
-- Daniel Khir
+- Ben Grandy (Augmentation, Translation)
+- Daniel Khir (Finetuning, Prompting)
 
 ## Task Description
 
@@ -18,14 +18,13 @@ From the POLAR homepage:
 │   ├── data            # train and dev sets, generated data
 │   ├── models          # finetuned models
 │   └── submissions     # zipfiles for codabench
-├── Data_Augmentation
-│   ├── Generation
-│   └── Translation
+├── Data_Augmentation   # scripts for data augmentation
 ├── docs                # documentation (presentation, paper)
-├── notebooks           # prototyping
+├── notebooks           # prototyping, training runs
 ├── polardet            # core package
 │   ├── finetune        # subpackage for finetuning models
 │   └── prompt          # subpackage for calling LLMs
+│   └── translate       # subpackage for translation
 ```
 
 ## Quickstart
@@ -64,6 +63,8 @@ make vote
 ```
 
 Each run type has a corresponding subpackage in the `polardet` package. Use the `config.py` file in each module to configure runs.
+
+Also see the notebooks folder for examples of how to trigger runs in code.
 
 ## Useful Links
 

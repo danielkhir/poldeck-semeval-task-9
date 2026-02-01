@@ -8,7 +8,7 @@ import pandas as pd
 import torch
 import wandb
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
-from transformers import pipeline
+from transformers import TextClassificationPipeline, pipeline
 
 from polardet.finetune.config import Config
 from polardet.finetune.dataset import get_polarization_data
@@ -43,40 +43,70 @@ def generate_random_run_name():
 def compute_metrics_binary(p):
     preds = np.argmax(p.predictions, axis=1)
     return {
-        "accuracy": accuracy_score(p.label_ids, preds),
         "precision": precision_score(p.label_ids, preds, average="macro"),
         "recall": recall_score(p.label_ids, preds, average="macro"),
         "f1_macro": f1_score(p.label_ids, preds, average="macro"),
     }
 
 
+def sigmoid(logits):
+    return 1.0 / (1.0 + np.exp(-logits))
+
+
+class ExtractLogitsPipeline(TextClassificationPipeline):
+    def postprocess(self, model_outputs, **kwargs):
+        logits = model_outputs["logits"][0].float().numpy()
+        return logits
+
+
+def find_best_thresholds(y_true, y_pred):
+    thresholds = np.zeros(y_true.shape[-1])
+    grid = np.linspace(0.01, 0.95, 50)
+
+    for label in range(y_true.shape[-1]):
+        best_f1, best_t = -1, 0.5
+        for t in grid:
+            y_t = y_true[:, label]
+            y_p = y_pred[:, label] > t
+            score = f1_score(y_t, y_p, average="macro", zero_division=0)
+            if score > best_f1:
+                best_f1, best_t = score, t
+
+        thresholds[label] = best_t
+
+    return thresholds
+
+
 def compute_metrics_multilabel(p):
-    probs = torch.sigmoid(torch.from_numpy(p.predictions))
-    quantiles = np.arange(1, 10) * 0.1
+    labels = p.label_ids
+    y_true = np.array(labels)
+    y_pred = np.vstack(sigmoid(np.array([pr for pr in p.predictions])))
 
-    best_threshold = 0
-    best_score = 0
-    for q in quantiles:
-        preds = (probs > q).int().numpy()
-        score = f1_score(p.label_ids, preds, average="macro")
+    thresholds = find_best_thresholds(y_true, y_pred)
 
-        if score > best_score:
-            best_score = score
-            best_threshold = q
+    pred_labels = (y_pred > thresholds).astype(int)
+    best_score = f1_score(y_true, pred_labels, average="macro", zero_division=0)
+    thresholds = thresholds.astype(float).tolist()
 
-    return {"f1_macro": best_score, "best_threshold": best_threshold}
+    precision = precision_score(labels, pred_labels, average="macro", zero_division=0)
+    recall = recall_score(labels, pred_labels, average="macro", zero_division=0)
+
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1_macro": best_score,
+        "best_threshold": thresholds,
+    }
 
 
 def run_inference(config: Config, run_name: str) -> dict[str, pd.DataFrame]:
-    # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    device = "cuda"
-
     # Load model
     pp = pipeline(
         "text-classification",
         model=config.artifact_dir.joinpath(f"models/{run_name}"),
-        device=device,
+        device="cuda",
         top_k=None,
+        pipeline_class=ExtractLogitsPipeline,
     )
 
     result = dict()
@@ -91,14 +121,12 @@ def run_inference(config: Config, run_name: str) -> dict[str, pd.DataFrame]:
         )
 
         preds = pp(texts)
-        pred_labels = np.array(
-            [[label["score"] for label in sample] for sample in preds]
-        )
+        y_pred = np.vstack(sigmoid(np.array([p for p in preds])))
 
         if config.subtask == 1:
-            pred_labels = np.argmax(pred_labels, axis=1)
+            pred_labels = np.argmax(y_pred, axis=1)
         else:
-            pred_labels = np.where(pred_labels > config.eval_multilabel_threshold, 1, 0)
+            pred_labels = (y_pred > config.eval_multilabel_threshold).astype(int)
 
         pred_labels = pd.DataFrame(pred_labels, columns=config.labels)
         result_df = pd.DataFrame(ids, columns=["id"])
