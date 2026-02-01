@@ -1,9 +1,9 @@
-import torch
-from transformers import MarianMTModel, MarianTokenizer, pipeline
-from tqdm import tqdm
 from pathlib import Path
-from transformers import BitsAndBytesConfig
+
 import pandas as pd
+import torch
+from tqdm import tqdm
+from transformers import BitsAndBytesConfig, MarianMTModel, MarianTokenizer, pipeline
 
 # Language mapping
 LANGUAGE_MAPPING = {

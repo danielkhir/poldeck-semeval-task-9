@@ -11,6 +11,7 @@ class BackboneType(Enum):
     DebertaV3Base = "microsoft/deberta-v3-base"
     DebertaV3Small = "microsoft/deberta-v3-small"
     XlmRobertaBase = "FacebookAI/xlm-roberta-base"
+    MDebertaV3Base = "microsoft/mdeberta-v3-base"
 
 
 # if using monolingual model, comment out all other languages
@@ -42,7 +43,14 @@ LANGUAGES = [
 LABELS = {
     1: ["polarization"],
     2: ["political", "racial/ethnic", "religious", "gender/sexual", "other"],
-    3: ["stereotype", "vilification", "dehumanization","extreme_language", "lack_of_empathy", "invalidation" ]
+    3: [
+        "stereotype",
+        "vilification",
+        "dehumanization",
+        "extreme_language",
+        "lack_of_empathy",
+        "invalidation",
+    ],
 }
 
 
@@ -94,4 +102,6 @@ class Config:
         )
 
     def asdict(self):
-        return asdict(self)
+        config_dict = asdict(self)
+        config_dict["artifact_dir"] = str(config_dict["artifact_dir"])
+        return config_dict

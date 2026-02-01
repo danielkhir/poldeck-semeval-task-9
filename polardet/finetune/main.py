@@ -17,8 +17,10 @@ from polardet.finetune.dataset import (
 )
 from polardet.finetune.trainer import PolarizationTrainer
 
-def main():
-    config = Config()
+
+def finetune(config: Config = None):
+    if config is None:
+        config = Config()
     utils.set_deterministic(config.seed)
 
     # Setup run
@@ -31,7 +33,11 @@ def main():
         run_name = f"{now}.{utils.generate_random_run_name()}"
 
     # Sanity check config
-    if config.backbone != BackboneType.XlmRobertaBase.value:
+    is_multilingual = config.backbone in [
+        BackboneType.XlmRobertaBase.value,
+        BackboneType.MDebertaV3Base.value,
+    ]
+    if not is_multilingual and "translated" not in config.train_dataset_dir:
         assert len(config.languages) == 1, (
             "Monolingual models only trainable on a single language."
         )
@@ -104,5 +110,8 @@ def main():
         results = utils.run_inference(config, run_name)
         utils.export_submission(config, run_name, results)
 
+    return run_name
+
+
 if __name__ == "__main__":
-    main()
+    finetune()
