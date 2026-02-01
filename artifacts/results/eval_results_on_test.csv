@@ -1,0 +1,9 @@
+subtask,run,lang,model,f1_macro
+1,augmented,deu,ensemble,0.7271
+1,augmented,eng,ensemble,0.797
+1,regular,deu,ensemble,0.7317
+1,regular,eng,ensemble,0.8189
+2,augmented,deu,ensemble,0.5558
+2,augmented,eng,ensemble,0.4847
+2,regular,deu,ensemble,0.5251
+2,regular,eng,ensemble,0.4589

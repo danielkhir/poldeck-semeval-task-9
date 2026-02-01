@@ -1,0 +1,358 @@
+[
+    {
+        "run_name": "2026-01-31T15:04.dark-frog-78",
+        "run_notes": "ST1 Final Baseline",
+        "metrics": {
+            "eng": {
+                "precision": 0.7744665843766532,
+                "recall": 0.7612015438832018,
+                "f1_macro": 0.7664835164835164
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "bert-base-uncased",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final Baseline",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T15:07.honest-cherry-79",
+        "run_notes": "ST1 Final Deberta",
+        "metrics": {
+            "eng": {
+                "precision": 0.7914746543778801,
+                "recall": 0.7971975163618057,
+                "f1_macro": 0.7940113792101
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final Deberta",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T15:12.worldly-firefly-80",
+        "run_notes": "ST1 Final mDeberta",
+        "metrics": {
+            "eng": {
+                "precision": 0.7914746543778801,
+                "recall": 0.7971975163618057,
+                "f1_macro": 0.7940113792101
+            },
+            "deu": {
+                "precision": 0.6960720130932897,
+                "recall": 0.6899175649968294,
+                "f1_macro": 0.6840222575516693
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/mdeberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final mDeberta",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T15:30.avid-monkey-81",
+        "run_notes": "ST1 Final XLMR",
+        "metrics": {
+            "eng": {
+                "precision": 0.7584037092233813,
+                "recall": 0.7618727974492365,
+                "f1_macro": 0.76
+            },
+            "deu": {
+                "precision": 0.7143206256109482,
+                "recall": 0.7085447051363348,
+                "f1_macro": 0.7032286247567611
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "FacebookAI/xlm-roberta-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final XLMR",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T15:58.eager-feather-83",
+        "run_notes": "ST1 Final mDeberta Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.7932692307692308,
+                "recall": 0.7866252726967612,
+                "f1_macro": 0.7896076352067869
+            },
+            "deu": {
+                "precision": 0.7083333333333333,
+                "recall": 0.7068801521876982,
+                "f1_macro": 0.7042153176330892
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/mdeberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final mDeberta Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T16:21.dry-flower-84",
+        "run_notes": "ST1 Final XLMR Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.7722704820303186,
+                "recall": 0.7682497063265649,
+                "f1_macro": 0.7701149425287357
+            },
+            "deu": {
+                "precision": 0.7045893719806764,
+                "recall": 0.7014109067850349,
+                "f1_macro": 0.6975269499048826
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "FacebookAI/xlm-roberta-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final XLMR Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T16:38.earthy-plasma-85",
+        "run_notes": "ST1 Final Deberta Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.8070054945054945,
+                "recall": 0.8000503440174526,
+                "f1_macro": 0.8031813361611877
+            },
+            "deu": {
+                "precision": 0.7115932847640165,
+                "recall": 0.7117945466074825,
+                "f1_macro": 0.7106803797468355
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final Deberta Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated_translated",
+            "eval_dataset_dir": "dev_translated",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T16:59.soft-grass-86",
+        "run_notes": "ST1 Final Deberta Translated",
+        "metrics": {
+            "eng": {
+                "precision": 0.8131493783001191,
+                "recall": 0.8085249202886391,
+                "f1_macro": 0.810682893847194
+            },
+            "deu": {
+                "precision": 0.7292927683975788,
+                "recall": 0.7282022828154724,
+                "f1_macro": 0.7284857630753345
+            }
+        },
+        "config": {
+            "subtask": 1,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "polarization"
+            ],
+            "num_labels": 2,
+            "problem_type": "single_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST1 Final Deberta Translated",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_translated",
+            "eval_dataset_dir": "dev_translated",
+            "test_dataset_dir": "test"
+        }
+    }
+]

@@ -1,0 +1,16 @@
+run_name,run_notes,eng_f1_macro,deu_f1_macro,eval_dataset_dir,train_dataset_dir
+2026-01-31T15:04.dark-frog-78,ST1 Final Baseline,0.7664835164835161,,dev,train
+2026-01-31T15:07.honest-cherry-79,ST1 Final Deberta,0.7940113792101,,dev,train
+2026-01-31T15:12.worldly-firefly-80,ST1 Final mDeberta,0.7940113792101,0.684022257551669,dev,train
+2026-01-31T15:30.avid-monkey-81,ST1 Final XLMR,0.76,0.7032286247567611,dev,train
+2026-01-31T15:58.eager-feather-83,ST1 Final mDeberta Augmented,0.789607635206786,0.7042153176330891,dev,train_merged_generated
+2026-01-31T16:21.dry-flower-84,ST1 Final XLMR Augmented,0.770114942528735,0.6975269499048821,dev,train_merged_generated
+2026-01-31T16:38.earthy-plasma-85,ST1 Final Deberta Augmented,0.803181336161187,0.7106803797468351,dev_translated,train_merged_generated_translated
+2026-01-31T16:59.soft-grass-86,ST1 Final Deberta Translated,0.810682893847194,0.7284857630753341,dev_translated,train_translated
+2026-01-31T17:12.young-rain-87,ST2 Final Deberta,0.447336332017771,,dev,train
+2026-01-31T17:17.silver-sunset-88,ST2 Final mDeberta,0.38909467893133903,0.48718864418317903,dev,train
+2026-01-31T17:32.jumping-waterfall-89,ST2 Final XLMR,0.451231630301397,0.481672366143483,dev,train
+2026-01-31T17:43.sweet-deluge-90,ST2 Final Deberta Augmented,0.47009158522343103,0.503527354997943,dev_translated,train_merged_generated_translated
+2026-01-31T18:18.ruby-galaxy-92,ST2 Final Deberta Translated,0.43044305940738503,0.448583763233359,dev_translated,train_translated
+2026-01-31T18:30.wobbly-resonance-93,ST2 Final mDeberta Augmented,0.394366036088912,0.47678330653159,dev,train_merged_generated
+2026-01-31T19:05.dark-field-94,ST2 Final XLMR Augmented,0.482761550405765,0.5408095238095231,dev,train_merged_generated

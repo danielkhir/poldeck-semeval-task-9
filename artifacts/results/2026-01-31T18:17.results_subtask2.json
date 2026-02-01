@@ -1,0 +1,437 @@
+[
+    {
+        "run_name": "2026-01-31T18:18.ruby-galaxy-92",
+        "run_notes": "ST2 Final Deberta Translated",
+        "metrics": {
+            "eng": {
+                "precision": 0.3639674216686851,
+                "recall": 0.59064039408867,
+                "f1_macro": 0.43044305940738586,
+                "best_threshold": [
+                    0.20183673469387753,
+                    0.24020408163265305,
+                    0.12510204081632653,
+                    0.02918367346938775,
+                    0.12510204081632653
+                ]
+            },
+            "deu": {
+                "precision": 0.4563374844333749,
+                "recall": 0.4481278300243818,
+                "f1_macro": 0.44858376323335997,
+                "best_threshold": [
+                    0.3361224489795918,
+                    0.2210204081632653,
+                    0.25938775510204076,
+                    0.12510204081632653,
+                    0.12510204081632653
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final Deberta Translated",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_translated",
+            "eval_dataset_dir": "dev_translated",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T18:30.wobbly-resonance-93",
+        "run_notes": "ST2 Final mDeberta Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.40680395235017086,
+                "recall": 0.39471264367816095,
+                "f1_macro": 0.39436603608891296,
+                "best_threshold": [
+                    0.4320408163265306,
+                    0.4320408163265306,
+                    0.5663265306122448,
+                    0.20183673469387753,
+                    0.10591836734693875
+                ]
+            },
+            "deu": {
+                "precision": 0.42694279645499156,
+                "recall": 0.5604057819575061,
+                "f1_macro": 0.47678330653159035,
+                "best_threshold": [
+                    0.3361224489795918,
+                    0.3744897959183673,
+                    0.2977551020408163,
+                    0.1826530612244898,
+                    0.25938775510204076
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/mdeberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final mDeberta Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T19:05.dark-field-94",
+        "run_notes": "ST2 Final XLMR Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.47215419501133793,
+                "recall": 0.5198357963875206,
+                "f1_macro": 0.4827615504057657,
+                "best_threshold": [
+                    0.39367346938775505,
+                    0.5087755102040815,
+                    0.24020408163265305,
+                    0.02918367346938775,
+                    0.10591836734693875
+                ]
+            },
+            "deu": {
+                "precision": 0.5167883022774327,
+                "recall": 0.591022291884361,
+                "f1_macro": 0.5408095238095237,
+                "best_threshold": [
+                    0.2785714285714285,
+                    0.25938775510204076,
+                    0.45122448979591834,
+                    0.3361224489795918,
+                    0.1826530612244898
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "FacebookAI/xlm-roberta-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final XLMR Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T17:12.young-rain-87",
+        "run_notes": "ST2 Final Deberta",
+        "metrics": {
+            "eng": {
+                "precision": 0.4317366946778711,
+                "recall": 0.5193431855500822,
+                "f1_macro": 0.4473363320177716,
+                "best_threshold": [
+                    0.4895918367346938,
+                    0.31693877551020405,
+                    0.2210204081632653,
+                    0.06755102040816326,
+                    0.10591836734693875
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final Deberta",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T17:17.silver-sunset-88",
+        "run_notes": "ST2 Final mDeberta",
+        "metrics": {
+            "eng": {
+                "precision": 0.3648913043478261,
+                "recall": 0.49126436781609206,
+                "f1_macro": 0.38909467893133953,
+                "best_threshold": [
+                    0.39367346938775505,
+                    0.24020408163265305,
+                    0.14428571428571427,
+                    0.04836734693877551,
+                    0.10591836734693875
+                ]
+            },
+            "deu": {
+                "precision": 0.4399368686868687,
+                "recall": 0.5549285963079067,
+                "f1_macro": 0.48718864418317975,
+                "best_threshold": [
+                    0.39367346938775505,
+                    0.4320408163265306,
+                    0.2785714285714285,
+                    0.086734693877551,
+                    0.16346938775510203
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/mdeberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final mDeberta",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T17:32.jumping-waterfall-89",
+        "run_notes": "ST2 Final XLMR",
+        "metrics": {
+            "eng": {
+                "precision": 0.6490276874141545,
+                "recall": 0.47507389162561575,
+                "f1_macro": 0.4512316303013978,
+                "best_threshold": [
+                    0.4128571428571428,
+                    0.12510204081632653,
+                    0.5855102040816326,
+                    0.086734693877551,
+                    0.16346938775510203
+                ]
+            },
+            "deu": {
+                "precision": 0.6219518090531556,
+                "recall": 0.4894287704632532,
+                "f1_macro": 0.48167236614348397,
+                "best_threshold": [
+                    0.3553061224489796,
+                    0.2785714285714285,
+                    0.31693877551020405,
+                    0.10591836734693875,
+                    0.12510204081632653
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 3e-05,
+            "weight_decay": 0.001,
+            "backbone": "FacebookAI/xlm-roberta-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final XLMR",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train",
+            "eval_dataset_dir": "dev",
+            "test_dataset_dir": "test"
+        }
+    },
+    {
+        "run_name": "2026-01-31T17:43.sweet-deluge-90",
+        "run_notes": "ST2 Final Deberta Augmented",
+        "metrics": {
+            "eng": {
+                "precision": 0.4705494505494506,
+                "recall": 0.5232840722495895,
+                "f1_macro": 0.4700915852234311,
+                "best_threshold": [
+                    0.3744897959183673,
+                    0.4895918367346938,
+                    0.6238775510204081,
+                    0.02918367346938775,
+                    0.14428571428571427
+                ]
+            },
+            "deu": {
+                "precision": 0.6466800804828974,
+                "recall": 0.44929467084639496,
+                "f1_macro": 0.5035273549979433,
+                "best_threshold": [
+                    0.3361224489795918,
+                    0.39367346938775505,
+                    0.6046938775510203,
+                    0.4895918367346938,
+                    0.25938775510204076
+                ]
+            }
+        },
+        "config": {
+            "subtask": 2,
+            "languages": [
+                "eng",
+                "deu"
+            ],
+            "labels": [
+                "political",
+                "racial/ethnic",
+                "religious",
+                "gender/sexual",
+                "other"
+            ],
+            "num_labels": 5,
+            "problem_type": "multi_label_classification",
+            "seed": 42,
+            "test_size": 0.2,
+            "train_batch_size": 32,
+            "eval_batch_size": 32,
+            "seq_max_len": 128,
+            "epochs": 3,
+            "learning_rate": 2e-05,
+            "weight_decay": 0.001,
+            "backbone": "microsoft/deberta-v3-base",
+            "weighted_random_sampling": false,
+            "eval_multilabel_threshold": 0.3,
+            "log_to_wandb": true,
+            "run_notes": "ST2 Final Deberta Augmented",
+            "export_predictions": false,
+            "artifact_dir": "/home/danielkhir/projects/uni/poldeck-semeval-task-9/artifacts",
+            "train_dataset_dir": "train_merged_generated_translated",
+            "eval_dataset_dir": "dev_translated",
+            "test_dataset_dir": "test"
+        }
+    }
+]
