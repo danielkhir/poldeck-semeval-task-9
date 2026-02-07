@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0" version="29.3.8">
+  <diagram name="Page-1" id="r1hwnnUzfGaUGq4zzJYx">
+    <mxGraphModel dx="1426" dy="-74" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-30" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-2" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Monolingual Encoder" vertex="1">
+          <mxGeometry height="30" width="139.5" x="520.5" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-25" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="FqhrEGG-2OLna9_oGIfa-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-26" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-5" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="FqhrEGG-2OLna9_oGIfa-17">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="1145" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-32" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="FqhrEGG-2OLna9_oGIfa-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&quot;Wer unironisch &#39;woke&#39; benutzt ist ähnlich cringe&quot;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="290" x="190" y="1122.5" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-16" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="FqhrEGG-2OLna9_oGIfa-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Weighted Ensemble" vertex="1">
+          <mxGeometry height="30" width="139.5" x="720.5" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&quot;1,0,0,0,0&quot;" vertex="1">
+          <mxGeometry height="25" width="90" x="920" y="1152.5" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-27" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="FqhrEGG-2OLna9_oGIfa-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;span style=&quot;color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start; text-wrap-mode: nowrap;&quot;&gt;&quot;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20parent%3D%221%22%20style%3D%22rounded%3D1%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20value%3D%22%26lt%3Bdiv%26gt%3B%26lt%3Bspan%20style%3D%26quot%3Bbackground-color%3A%20transparent%3B%20color%3A%20light-dark(rgb(0%2C%200%2C%200)%2C%20rgb(255%2C%20255%2C%20255))%3B%26quot%3B%26gt%3BWer%20unironisch%20woke%20benutzt%20ist%20%C3%A4hnlich%20cringe&#39;%26lt%3B%2Fspan%26gt%3B%26lt%3B%2Fdiv%26gt%3B%22%20vertex%3D%221%22%3E%3CmxGeometry%20height%3D%2260%22%20width%3D%22120%22%20x%3D%2290%22%20y%3D%221160%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&quot;&quot;&quot;&lt;/span&gt;&quot;Anyone who uses &#39;woke&#39; unironically &lt;br&gt;is equally cringeworthy.&quot;" vertex="1">
+          <mxGeometry height="30" width="290" x="190" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-29" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;" target="FqhrEGG-2OLna9_oGIfa-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Multilingual Encoder" vertex="1">
+          <mxGeometry height="30" width="139.5" x="520.5" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-28" edge="1" parent="1" source="FqhrEGG-2OLna9_oGIfa-18" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endArrow=none;endFill=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="1120" as="sourcePoint" />
+            <mxPoint x="720" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Few-Shot Prompting" vertex="1">
+          <mxGeometry height="30" width="139.5" x="520.5" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Final Prediction" vertex="1">
+          <mxGeometry height="30" width="120" x="905" y="1122.5" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Source Text" vertex="1">
+          <mxGeometry height="30" width="120" x="275" y="1092.5" as="geometry" />
+        </mxCell>
+        <mxCell id="FqhrEGG-2OLna9_oGIfa-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="LLM-generated Translation" vertex="1">
+          <mxGeometry height="30" width="210" x="230" y="1170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
