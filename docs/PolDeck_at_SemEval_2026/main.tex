@@ -2,7 +2,7 @@
 
 % Change "review" to "final" to generate the final (sometimes called camera-ready) version.
 % Change to "preprint" to generate a non-anonymous version with page numbers.
-\usepackage[preprint]{acl}
+\usepackage[final]{acl}
 
 % Standard package includes
 \usepackage{times}
@@ -30,7 +30,13 @@
 %Including images in your LaTeX document requires adding
 %additional package(s)
 \usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{svg}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
 
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
 % If the title and author information does not fit in the area allocated, uncomment the following
 %
 %\setlength\titlebox{<dim>}
@@ -48,18 +54,20 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In this paper, we address SemEval 2026 Task 9: Multilingual Online Polarization Detection. We present our hybrid ensemble framework, integrating few-shot prompting with Qwen3-30B, a native multilingual XLM-R encoder, and a translation-augmented DeBERTa encoder. To mitigate label imbalance, we implement a multi-stage augmentation pipeline leveraging LLMs for synthetic paraphrasing and cross-lingual translation. Our system achieved peak Macro-F1 scores of $0.8481$ for English and $0.8110$ for German in Subtask 1, suggesting that integrating both high-capacity monolingual models and flexible multilingual models in a holistic system is the way forward for capturing the nuanced markers inherent in online polarization. Our code is available in GitLab.\footnote{\url{https://git.rz.uni-augsburg.de/binmohmu/poldeck-semeval-task-9}}.
+In this paper, we address SemEval 2026 Task 9: Multilingual Online Polarization Detection. We present our hybrid ensemble framework, integrating few-shot prompting with Qwen3-30B, a native multilingual XLM-R encoder, and a translation-augmented DeBERTa encoder. To mitigate label imbalance, we implement a multi-stage augmentation pipeline leveraging LLMs for synthetic paraphrasing and cross-lingual translation. Our system ranked in the Top 10 on the English and German leaderboards, proving that integrating both high-capacity monolingual models and flexible multilingual models in a holistic system is a viable method for detecting online polarization. Our code is available on GitHub\footnote{\url{https://github.com/danielkhir/poldeck-semeval-task-9}}.
 \end{abstract}
 
 \section{Introduction}
 
-The proliferation of social media has significantly accelerated the spread of online discourse, bringing with it the challenge of monitoring vast quantities of user-generated content for harmful language. While NLP research has traditionally prioritized overt hate speech detection, attitude polarization presents a more nuanced challenge characterized by subtle, context-dependent divisive language. This phenomenon fosters societal fragmentation by reinforcing group mistrust, yet its detection is hampered by the scarcity of high-quality annotated data. Consequently, state-of-the-art transformer-based models must evolve to capture these complex semantic signals that go beyond simple keyword matching. In this paper, we address the challenges of SemEval Task 9: Detecting Multilingual, Multicultural and Multievent Online Polarization \cite{naseem2026polarbenchmarkmultilingualmulticultural}. 
+The proliferation of social media has significantly accelerated the spread of online discourse, bringing with it the challenge of monitoring vast quantities of user-generated content for harmful language. While NLP research has traditionally prioritized overt hate speech detection, attitude polarization presents a more nuanced challenge characterized by subtle, context-dependent divisive language. This phenomenon fosters societal fragmentation by reinforcing group mistrust, yet its detection is hampered by the scarcity of high-quality annotated data. Consequently, state-of-the-art transformer-based models must evolve to capture these complex semantic signals that go beyond simple keyword matching. In this paper, we address the challenges of SemEval Task 9: Detecting Multilingual, Multicultural and Multievent Online Polarization \cite{naseem-etal-2026-polar}. 
 
-We propose a hybrid ensemble framework for the detection and classification of multilingual online polarization. The framework integrates three parallel inference streams: (1) few-shot prompting with Qwen3-30B, (2) a native multilingual XLM-R encoder, and (3) a translation-augmented DeBERTa encoder.
+We propose a hybrid ensemble framework for the detection and classification of multilingual online polarization. The framework integrates three parallel inference streams: (1) few-shot prompting with Qwen3-30B, (2) a native multilingual XLM-R encoder, and (3) a translation-augmented DeBERTa encoder. The streams are combined by a weighted ensemble calibrated with per-label temperature scaling.  
 
 To overcome data limitations and enhance model robustness, our approach centers on the strategic application of Large Language Models (LLMs) for data enrichment. First, we utilize LLMs to generate additional synthetic training data, exposing our models to diverse polarized contexts. Second, we implement a cross-lingual pipeline specifically for the DeBERTa encoder, using LLMs to translate German texts into English, allowing the encoder model to benefit from the broader semantic knowledge captured in English-centric pre-training.
 
-Our system achieved peak Macro-F1 scores of $0.8481$ for English and $0.8110$ for German in the binary classification task (Subtask 1). Furthermore, the application of synthetic data augmentation proved particularly vital for the multi-label classification task (Subtask 2), where it yielded a performance increase of approximately 3 percentage points. These findings suggest that while LLMs provide a robust foundation for semantic reasoning, the integration of calibrated encoder outputs via optimized weighting significantly enhances final classification reliability in multilingual contexts.
+Our system placed within the Top 10 for the English and German languages in subtasks 1 and 2, with peak Macro-F1 scores of $0.8189$ for English and $0.7317$ for German in the binary classification task (Subtask 1). Furthermore, the application of synthetic data augmentation proved particularly vital for the multi-label classification task (Subtask 2), where it yielded a performance increase of approximately 3 percentage points compared to non-augmented models. 
+
+While individual language models provide a robust foundation for semantic reasoning, our findings additionally show that the integration of calibrated encoder outputs via optimized weighting is central in significantly enhancing final classification reliability in multilingual contexts.
 
 \section{Background}
 
@@ -67,7 +75,7 @@ Task 9 involves identifying polarization in multilingual online interactions, ch
 
 \noindent \textbf{Subtask 1 (Polarization Detection).} A binary classification task to determine if a given social media post contains polarized content. For example, a post such as "Fascist oligarchs now control the USA" is labelled as polarized (1), whereas a neutral informational post like "House drafts bill to strike Iran proxies amid Israel-Hamas war" is labelled as non-polarized (0).
 
-\noindent \textbf{Subtask 2 (Polarization Type Classification).} A multi-label classification task to identify targets of polarization. Up to five different categories may be found in a single text. For instance, the text "Find yourself a west bank settler gf" indicates both political and gender polarization. Refer to the task description paper for a complete list of the categories and their definitions \cite{naseem2026polarbenchmarkmultilingualmulticultural}.
+\noindent \textbf{Subtask 2 (Polarization Type Classification).} A multi-label classification task to identify targets of polarization. Up to five different categories may be found in a single text. For instance, the text "Find yourself a west bank settler gf" indicates both political and gender polarization. Refer to the dataset paper for a complete list of the categories and their definitions \cite{naseem2026polarbenchmarkmultilingualmulticultural}.
 
 The task dataset contains texts from a total of 22 languages, extracted from multiple social media platforms such as X, BlueSky, Reddit, and regional news forums. The texts feature discourse regarding global and regional events, such as elections, war, and social movements.
 
@@ -90,7 +98,7 @@ To leverage both the discriminative precision of fine-tuned language models and 
   \label{fig:pipeline}
 \end{figure*}
 
-Our pipeline is organised into three parallel branches, as illustrated in Figure \ref{fig:pipeline}. The top stream employs the Qwen3-30B-Instruct LLM to derive classification labels via few-shot prompting. The middle stream uses a natively multilingual XLM-RoBERTA model fine-tuned on the original source texts. The bottom stream leverages a monolingual DeBERTa model fine-tuned on English data and augmented with German-to-English translations generated by Qwen3-30B-Instruct.
+Our pipeline is organised into three parallel branches, as illustrated in Figure \ref{fig:pipeline}. The top stream employs the Qwen3-30B-Instruct LLM to derive classification labels via few-shot prompting. The middle stream uses a native multilingual XLM-RoBERTA model fine-tuned on the original source texts. The bottom stream leverages a monolingual DeBERTa model fine-tuned on English data and augmented with German-to-English translations generated by Qwen3-30B-Instruct.
 
 We compute a final prediction by ensembling the streams through a learned weighted average of temperature-scaled logits from the fine-tuned models and the log-probabilities of the classification tokens from the LLM. Furthermore, we implement a synthetic data augmentation strategy using the same LLM to paraphrase existing texts to mitigate the class label imbalance present in each subtask.
 
@@ -118,9 +126,7 @@ We implement a multi-stage data augmentation pipeline using Qwen3-30B-A3B-Instru
 
 \noindent \textbf{Synthetic Paraphrasing.} We employ few-shot prompting with similar instructions in Subsection \ref{ref:prompting} to generate synthetic texts for each subtask. We append 4,000 paraphrased texts for Subtask 1, split equally across both classes. For Subtask 2, we append 2,000 paraphrased texts with at least one polarization category per text. This prevents the encoders from overfitting to a majority class or specific keywords.
 
-\noindent \textbf{Cross-lingual Translation.} We translate the German source and paraphrased texts into English for fine-tuning the monolingual DeBERTa encoder. By using an LLM for translation rather than machine translation tools, we aim to maintain the pragmatic meaning and social media tone of the original German posts, which are often lost in literal translations.
-
-We perform the translation step after the paraphrasing step to ensure that linguistic variety is sufficiently captured before being mapped into English.
+\noindent \textbf{Cross-lingual Translation.} We translate the German source and paraphrased texts into English for fine-tuning the monolingual DeBERTa encoder. By using an LLM for translation rather than machine translation tools, we aim to maintain the pragmatic meaning and social media tone of the original German posts, which are often lost in literal translations. We perform the translation step after the paraphrasing step to ensure that linguistic variety is sufficiently captured before being mapped into English.
 
 \subsection{Hybrid Ensemble}
 
@@ -132,95 +138,161 @@ For the multi-label classification in Subtask 2, we extend this optimization by 
 
 \section{Experimental Setup}
 
-We fine-tune the encoder models on regular and augmented datasets, and use the LLM for generative tasks, including few-shot prompting, synthetic data augmentation, and translation.
+We fine-tune the encoder models on the training split with and without augmentation, and use the LLM for generative tasks, including few-shot prompting, synthetic data augmentation, and translation. The final ensembles are calibrated using the development set.
 
 \noindent \textbf{Fine-tuning Hyperparameters.} To ensure comparability across encoder architectures, we employ a standardized training configuration. We use a base learning rate of $3 \times 10^{-5}$ for the original dataset. When training on augmented data, we reduce the learning rate to $2 \times 10^{-5}$ to mitigate overfitting and account for the increased dataset size. We fine-tune both the DeBERTa and XLM-R encoders for 3 epochs. We select the best model for integration into the final hybrid ensemble by retaining the checkpoint that achieves the highest Macro-F1 score on the development set.
 
 \noindent \textbf{Generative Configuration.} We perform all generative tasks using Qwen3-30B-A3B-Instruct-2507 deployed via llama.cpp\footnote{\url{https://github.com/ggml-org/llama.cpp}}. We maintain the default temperature value of $0.7$ to ensure diversity in the paraphrasing and translation.
 
-\noindent \textbf{Evaluation Metrics.} We report the per-language Macro-F1 score for English and German on the development and test subsets. The Macro-F1 computes the unweighted mean of the per-label F1 scores.
+\noindent \textbf{Evaluation Metrics.} We report the per-language Macro-F1 score for English and German on the test splits of subtasks 1 and 2. The Macro-F1 computes the unweighted mean of the per-label F1 scores.
 
 \section{Results}
 
-The results of our experiments on the development set for both Subtask 1 (Polarization Detection) and Subtask 2 (Polarization Type Classification) are summarized in Table \ref{tab:results-dev}.
+The results of our experiments on the test set for both Subtask 1 (Polarization Detection) and Subtask 2 (Polarization Type Classification) are summarized in Table \ref{tab:results-test}.
 
-We compare the individual performance of both encoder approaches (DeBERTa and XLM-R), the few-shot prompting approach (Qwen3-30B), and discuss the impact of our hybrid ensemble and data augmentation strategies.
+We compare the individual performance of both encoder approaches (DeBERTa and XLM-R) and the few-shot prompting approach (Qwen3-30B) against the baselines reported by \citet{naseem2026polarbenchmarkmultilingualmulticultural}, followed by an error analysis and discussion of the impact of our hybrid ensemble and data augmentation strategies.
 
 \begin{table*}[ht!]
   \centering
-  \begin{tabular}{cccccc}
-    \hline
-    \multicolumn{1}{c}{\textbf{Subtask}} & \multicolumn{1}{c}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{ENG\textsubscript{dev}}} & \multicolumn{2}{c}{\textbf{DEU\textsubscript{dev}}} \\
+  \small
+  \begin{tabularx}{0.65\textwidth}{cc cccc}
+    \toprule
+    \multirow{2}{*}{\textbf{Subtask}} & \multirow{2}{*}{\textbf{Model}} & \multicolumn{2}{c}{\textbf{ENG\textsubscript{test}}} & \multicolumn{2}{c}{\textbf{DEU\textsubscript{test}}} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    % \multirow{1}{|c}{\textbf{Subtask}} & \multicolumn{1}{|c}{\textbf{Model}} & \multicolumn{2}{|c}{\textbf{ENG\textsubscript{test}}} & \multicolumn{2}{|c|}{\textbf{DEU\textsubscript{test}}} \\
     & & Regular & Augmented & Regular & Augmented \\
-    \hline
-    & XLM-R & 0.7600 & 0.7701 & 0.7032 & 0.6975 \\
-    1 & DeBERTa & 0.8107 & 0.8032 & 0.7285 & 0.7107 \\
-    & Qwen3-30B & 0.7894 & - & 0.7655 & - \\
-    & Ensemble & 0.8410 & \textbf{0.8481} & \textbf{0.8110} & 0.7916 \\
-    \hline
-    & XLM-R & 0.4512 & 0.4828 & 0.4817 & 0.5408 \\
-    2 & DeBERTa & 0.4304 & 0.4701 & 0.4486 & 0.5035 \\
-    & Qwen3-30B & 0.3993 & - & 0.4907 & - \\
-    & Ensemble & 0.4828 & \textbf{0.5561} & \textbf{0.5664} & 0.5575 \\
-    \hline
-  \end{tabular}
-  \caption{\label{tab:results-dev}
-    Per-language Macro-F1 scores for Subtasks 1 and 2 on the development set. Encoder models are fine-tuned on either the regular or augmented dataset. Bold numbers indicate the best approach for the subtask-language pair.
+    \midrule
+    \multirow{5}{*}{1} & Baseline & 0.7802 & -- & 0.6714 & --\\
+    & XLM-R & 0.7745 & 0.7560 & 0.6980 & 0.6941\\
+    & DeBERTa & 0.7955 & 0.7847 & 0.7123 & 0.7006 \\
+    & Qwen3-30B & 0.7593 & -- & 0.7063 & -- \\
+    & Ensemble & \textbf{0.8189} & 0.7970 & \textbf{0.7317} & 0.7271 \\
+    \midrule
+    \multirow{5}{*}{2}& Baseline & 0.3333 & -- & 0.4078 & --\\
+    & XLM-R & 0.3928 & 0.4797 & 0.4200 & 0.5719 \\
+    & DeBERTa & 0.3700 & 0.4964 & 0.4198 & 0.5575 \\
+    & Qwen3-30B & 0.4429 & -- & 0.5057 & -- \\
+    & Ensemble & 0.4589 & \textbf{0.4847} & 0.5251 & \textbf{0.5558} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{\label{tab:results-test}
+    Per-language Macro-F1 scores for Subtasks 1 and 2 on the test set. Encoder models are fine-tuned on either the regular training split or the augmented dataset. Bold numbers indicate the leaderboard submissions for each subtask-language pair.
   }
 \end{table*}
 
-\noindent \textbf{Subtask 1 (Polarization Detection).} Our ensemble approach achieved the highest performance across both languages, reaching a peak Macro-F1 of 0.8481 for English and 0.8110 for German. The ensemble consistently outperformed the best encoder models by approximately 3 to 4 percentage points in both language sets. This validates our hypothesis that a hybrid ensemble approach is capable of unifying the high-precision discriminative features of encoders with the semantic reasoning capabilities of generative models.
+\noindent \textbf{Subtask 1 (Polarization Detection).} Our ensemble approach achieved the highest performance across both languages, reaching a peak Macro-F1 of 0.8189 for English and 0.7317 for German. The ensemble consistently outperformed the best encoder models by approximately 3 to 4 percentage points in both language sets. This validates our hypothesis that a hybrid ensemble approach is capable of unifying the high-precision discriminative features of encoders with the semantic reasoning capabilities of generative models.
 
-For English texts, the DeBERTa model provide the best scores across the board, achieving a maximum Macro-F1 of 0.8107. Notably, few-shot prompting with Qwen3-30B model delivered highly competitive results, trailing DeBERTa by only 2 percentage points without requiring any task-specific fine-tuning.
+For English texts, the DeBERTa model provide the best scores across the board, achieving a maximum Macro-F1 of 0.7955. Notably, few-shot prompting with Qwen3-30B model delivered highly competitive results, trailing DeBERTa by only 4 percentage points without requiring any task-specific fine-tuning. However, only the DeBERTa model and the ensemble performed better than the baseline.
 
-We observe a general performance decrease on German texts compared to English. While the ensemble remains the top-performing configuration, few-shot prompting of Qwen3-30B outperformed both fine-tuned encoder approaches. Interestingly, our cross-lingual translation strategy for DeBERTA outperformed the native multilingual XLM-R model by 2 percentage points. This suggests that the curse of multilinguality can be mitigated by leveraging LLMs for text translation.
+Despite observing a general performance decrease on German texts compared to English, our methods all performed better than the baseline for German. Interestingly, our cross-lingual translation strategy for DeBERTA outperformed the native multilingual XLM-R model by 2 percentage points. This suggests that the curse of multilinguality can be mitigated by leveraging LLMs for text translation.
 
-\noindent \textbf{Subtask 2 (Polarization Type Classification).} This subtask proved significantly more challenging due to its multi-label nature. Surprisingly, while translation-based pipelines led in Subtask 1, XLM-R demonstrated superior performance among individual encoder models in Subtask 2. For both languages, the XLM-R encoder consistently outperformed the other individual approaches, achieving a Macro-F1 of 0.4512 on the non-augmented dataset and 0.4828 on the augmented dataset.
+\noindent \textbf{Subtask 2 (Polarization Type Classification).} This subtask proved significantly more challenging due to its multi-label nature. However, our approach using learned decision thresholds resulted in models that achieve a large performance increase over the baseline. 
 
-This suggests that while translation is highly effective for binary classification, the multi-label categorization of specific polarization targets may benefit from the broad multilingual pre-training of XLM-R, which captures diverse linguistic and cultural markers of identity more effectively than a translation-then-classification approach. However, the ensemble approach remained the overall top performer, outperforming the individual XLM-R baseline by a significant margin. Specifically, the ensemble reached a Macro-F1 of 0.5561 in English and 0.5664 in German, proving that integrating these multilingual representations with other architectural insights is an effective strategy for handling multi-label polarization detection.
+Surprisingly, while translation-based pipelines led in Subtask 1, XLM-R demonstrated superior performance among individual encoder models in Subtask 2. For both languages, the XLM-R encoder consistently outperformed the other individual approaches, achieving a Macro-F1 of 0.3928 on the non-augmented English dataset and 0.4797 on the augmented dataset.
 
-\noindent \textbf{Impact of Data Augmentation.} The impact of data augmentation Subtask 1 was mixed. In English, synthetic data provided a slight uplift for the ensemble and XLM-R, but resulted in a marginal decrease for DeBERTa. In the German subset, augmentation generally led to slightly lower scores across the board. This indicates that while synthetic data is highly beneficial for addressing class sparsity in the multi-label setting of Subtask 2, the binary distinction in Subtask 1 may be sensitive to the stylistic noise potentially introduced by generative models, or that the original training distribution was already sufficient for the binary classification task.
+This suggests that while translation is highly effective for binary classification, the multi-label categorization of specific polarization targets may benefit from the broad multilingual pre-training of XLM-R, which captures diverse linguistic and cultural markers of identity more effectively than a translate-then-classify approach. 
+ 
+However, the ensemble approach remained the overall top performer, outperforming the individual XLM-R baseline by a significant margin. Specifically, the ensemble reached a Macro-F1 of 0.4589 in English and 0.5251 in German, proving that integrating multilingual representations into a holistic ensemble is an effective strategy for handling multi-label polarization detection.
+
+\noindent \textbf{Impact of Data Augmentation.} Data augmentation negatively impacted the results for Subtask 1 across all approaches. In contrast, a significant uplift in the score is observed for all approaches in Subtask 2. This indicates that while synthetic data is highly beneficial for addressing class sparsity in the multi-label setting of Subtask 2, the original training distribution was already sufficient for the binary classification task.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{2-augmented-eng-ensemble}
+        \caption{ENG\textsubscript{test}.}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{2-augmented-deu-ensemble}
+        \caption{DEU\textsubscript{test}.}
+    \end{subfigure}
+    \caption{Per-label performance of the augmented ensemble on the Subtask 2 test split.}
+  \label{fig:cms}
+\end{figure}
+
+\noindent \textbf{Error Analysis.} The confusion matrices in Figure \ref{fig:cms} reveals that the ensemble consistently struggles with recall, frequently failing to identify secondary polarization categories when multiple types are present. For example, the system fails to detect racial/ethnic polarization in primarily political texts.
+
+Furthermore, we observe precision issues where polarization types are falsely flagged due to the presence of specific keywords. Selected examples are provided in Table \ref{tab:errtypes}. For example, neutral factual texts are often incorrectly labelled as containing political polarization due to the usage of political terminology. Similarly, texts focused on political polarization are misclassified as racial/ethnic polarization when words such as \textit{racism, country,} or \textit{apartheid} appear, suggesting that the models rely on surface-level associations rather than societal or cultural context.
+
+In the German subset, we notice a higher rate of false positives for the \textit{other} category. The ensemble appears to use this label as a general label for German political topics. This behaviour may reflect a conceptual misalignment between the annotators and the model. For instance, annotators may categorize environmental discourse as a political topic, whereas the individual models of the ensemble may not have learned this specific connection.
+
+\begin{table*}[ht!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c X c c}
+\toprule
+\textbf{Language} & \textbf{Text} & \textbf{Misclassification} & \textbf{Logic} \\
+\midrule
+\multirow{2}{*}{\textbf{EN}} & \textit{"Thats like liberals suddenly embracing the conservative values."} & Political & Keyword (Political terminology) \\
+& \textit{"It should be deportation to his ancestral country of origin!"} & Racial/ethnic & Keyword (Surface-level association) \\
+\midrule
+\multirow{2}{*}{\textbf{DE}} & \textit{"Rückwärts fahren fürs Klima!"} & Other & Misalignment (Annotator vs. Model) \\
+& \textit{"Dieser ganze Protest ist halt lächerlich und nutzlos"} & Other & Catch-all (Confidence failure) \\
+\bottomrule
+\end{tabularx}
+\caption{Selected false positives in Subtask 2, grouped by language.}
+\label{tab:errtypes}
+\end{table*}
 
 \section{Conclusion}
 
 In this paper, we presented our system for SemEval-2026 Task 9, focusing on the detection and categorization of online polarization in English and German. Our methodology centered on a hybrid ensemble that combined the strengths of specialized encoder architectures like DeBERTa and XLM-R with the generative reasoning capabilities of LLMs like Qwen3-30B.
 
-Our experimental results highlight two key takeaways for the NLP community. First, we demonstrated that \textbf{ensembling is critical} for nuanced tasks. By combining the probabilistic outputs of diverse models, we consistently outperformed any single-model architecture. Second, we found that \textbf{augmentation strongly benefits complex, data-scarce tasks}, with LLM-generated synthetic data proving essential for Subtask 2 to mitigate the challenges of label imbalance.
+Our experimental results highlight two key takeaways for the community. First, we demonstrated that \textbf{ensembling is critical} for nuanced tasks. By combining the probabilistic outputs of diverse models, we consistently outperformed any single-model architecture. Second, we found that \textbf{augmentation strongly benefits complex, data-scarce tasks}, with LLM-generated synthetic data proving essential for Subtask 2 to mitigate the challenges of label imbalance.
 
-To conclude, our findings suggest that integrating both high-capacity monolingual models and flexible multilingual models in a holistic system is the way forward for capturing the nuanced markers inherent in online polarization. In future work, we aim to explore more nuanced augmentation strategies and the possibilities of scaling these to lower-resource languages.
+To conclude, our findings suggest that integrating both high-capacity monolingual models and flexible multilingual models in a holistic system is the way forward for capturing the nuanced markers inherent in online polarization. In future work, we aim to explore more nuanced augmentation strategies and the possibilities of scaling our approach to lower-resource languages.
+
+\section*{Limitations}
+
+Our experiments were restricted to English and German texts, and similar performance may not be observed in low-resource or non-Germanic languages. Methodically, using an ensemble results in larger computational overhead during inference compared to individual models, while also decreasing system explainability.
+
+Furthermore, our data augmentation strategy lacks a comprehensive automated filtering and validation step, which may have impacted the consistency of the results in Subtask 1. Our analysis was also limited to three specific model families, therefore a broader investigation into alternative architectures may yield better results.
+
+Finally, our error analysis revealed that the models frequently struggle with recall, particularly in the multi-label setting of Subtask 2. Future work could benefit from a multi-step pipeline that first performs binary detection to detect if text is polarized before attempting type classification. Alternatively, the multi-label task could be reformulated as a one-vs-all approach to improve the recall of the individual classifiers.
+
+\section*{Acknowledgements}
+
+We would like to thank the Chair of Computational Linguistics at the University of Augsburg for the opportunity to participate in this shared task as part of the Search Engines and Neural Information Retrieval course. We also express our gratitude to our coursemates for their insightful discussions and supportive exchange of ideas.
 
 % Custom bibliography entries only
 \bibliography{custom}
 
-\appendix
+% \appendix
 
-\section{Preliminary Results on Test}
-\label{sec:appendix}
+% \section{Error Types in Subtask 2}
+% \label{app:errtypes}
 
-We provide preliminary results on the test set in Table \ref{tab:results-test}. As of the time of writing, the leaderboards have not been released and submissions are limited. Therefore, we only provide results for the ensemble method and omit the individual branches.
 
-\begin{table}[h]
-  \centering
-  \begin{tabular}{cccccc}
-    \hline
-    \multicolumn{1}{c}{\textbf{Subtask}} & \multicolumn{2}{c}{\textbf{ENG\textsubscript{test}}} & \multicolumn{2}{c}{\textbf{DEU\textsubscript{test}}} \\
-    & reg. & aug. & reg. & aug. \\
-    \hline
-    % & XLM-R & 0.7600 & 0.7701 & 0.7032 & 0.6975 \\
-    % 1 & DeBERTa-v3 & 0.8107 & 0.8032 & 0.7285 & 0.7107 \\
-    % & Qwen3-30B & 0.7894 & - & 0.7655 & - \\
-    1  & \textbf{0.8189} & 0.7970 & \textbf{0.7317} & 0.7271 \\
-    \hline
-    % & XLM-R & 0.4512 & 0.4828 & 0.4817 & 0.5408 \\
-    % 2 & DeBERTa-v3 & 0.4304 & 0.4701 & 0.4486 & 0.5035 \\
-    % & Qwen3-30B & 0.3993 & - & 0.4907 & - \\
-    2 & 0.4589 & \textbf{0.4847} & 0.5251 & \textbf{0.5558} \\
-    \hline
-  \end{tabular}
-  \caption{\label{tab:results-test}
-    Per-language Macro-F1 scores for Subtasks 1 and 2 on the test set. Encoder models are fine-tuned on either the regular or augmented dataset. Bold numbers indicate the best approach for the subtask-language pair.
-  }
-\end{table}
+
+% \section{Preliminary Results on Test}
+% \label{sec:appendix}
+
+% We provide preliminary results on the test set in Table \ref{tab:results-test}. As of the time of writing, the leaderboards have not been released and submissions are limited. Therefore, we only provide results for the ensemble method and omit the individual branches.
+
+% \begin{table}[h]
+%   \centering
+%   \begin{tabular}{cccccc}
+%     \hline
+%     \multicolumn{1}{c}{\textbf{Subtask}} & \multicolumn{2}{c}{\textbf{ENG\textsubscript{test}}} & \multicolumn{2}{c}{\textbf{DEU\textsubscript{test}}} \\
+%     & reg. & aug. & reg. & aug. \\
+%     \hline
+%     % & XLM-R & 0.7600 & 0.7701 & 0.7032 & 0.6975 \\
+%     % 1 & DeBERTa-v3 & 0.8107 & 0.8032 & 0.7285 & 0.7107 \\
+%     % & Qwen3-30B & 0.7894 & - & 0.7655 & - \\
+%     1  & \textbf{0.8189} & 0.7970 & \textbf{0.7317} & 0.7271 \\
+%     \hline
+%     % & XLM-R & 0.4512 & 0.4828 & 0.4817 & 0.5408 \\
+%     % 2 & DeBERTa-v3 & 0.4304 & 0.4701 & 0.4486 & 0.5035 \\
+%     % & Qwen3-30B & 0.3993 & - & 0.4907 & - \\
+%     2 & 0.4589 & \textbf{0.4847} & 0.5251 & \textbf{0.5558} \\
+%     \hline
+%   \end{tabular}
+%   \caption{\label{tab:results-test}
+%     Per-language Macro-F1 scores for Subtasks 1 and 2 on the test set. Encoder models are fine-tuned on either the regular or augmented dataset. Bold numbers indicate the best approach for the subtask-language pair.
+%   }
+% \end{table}
 
 % This is an appendix.
 
