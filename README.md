@@ -1,5 +1,11 @@
 # Team PolDeck - SemEval Task 9
 
+## Abstract
+
+In this paper, we address SemEval 2026 Task 9: Multilingual Online Polarization Detection. We present our hybrid ensemble framework, integrating few-shot prompting with Qwen3-30B, a native multilingual XLM-R encoder, and a translation-augmented DeBERTa encoder. To mitigate label imbalance, we implement a multi-stage augmentation pipeline leveraging LLMs for synthetic paraphrasing and cross-lingual translation. Our system ranked in the Top 10 on the English and German leaderboards, proving that integrating both high-capacity monolingual models and flexible multilingual models in a holistic system is a viable method for detecting online polarization.
+
+![System Pipeline](docs/semeval_pipeline.svg)
+
 ## Members
 
 - Ben Grandy (Augmentation, Translation)
@@ -37,7 +43,7 @@ mkdir -p artifacts/data artifacts/models artifacts/submissions
 # Create conda environment
 # Note that the environment's PyTorch is the ROCm variant, not CUDA
 # Install additional packages if necessary
-conda env create -f environment.yml
+conda env create -f environment.yaml
 
 # Activate environment
 conda activate semeval
@@ -64,10 +70,9 @@ make vote
 
 Each run type has a corresponding subpackage in the `polardet` package. Use the `config.py` file in each module to configure runs.
 
-Also see the notebooks folder for examples of how to trigger runs in code.
+Also see the notebooks folder for examples of how to trigger runs in code. Leaderboard submissions are created with `notebooks/run_ensemble.ipynb`
 
 ## Useful Links
 
 - Task 9 Homepage: https://polar-semeval.github.io/
-- Subtask 1 on CodaBench: https://www.codabench.org/competitions/10522/
-- Codabench Team: https://www.codabench.org/profiles/organization/2188/
+- Task 9 Leaderboards: https://github.com/Polar-SemEval/Leaderboards
